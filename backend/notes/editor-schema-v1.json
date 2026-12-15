@@ -1,0 +1,69 @@
+{
+  "nodes": {
+    "paragraph": {
+      "content": "inline*",
+      "group": "block"
+    },
+    "blockquote": {
+      "content": "block+",
+      "group": "block"
+    },
+    "bulletList": {
+      "content": "listItem+",
+      "group": "block list"
+    },
+    "codeBlock": {
+      "content": "text*",
+      "group": "block",
+      "marks": "",
+      "attrs": {
+        "language": {
+          "default": null
+        }
+      }
+    },
+    "doc": {
+      "content": "block+"
+    },
+    "hardBreak": {
+      "group": "inline",
+      "inline": true
+    },
+    "heading": {
+      "content": "inline*",
+      "group": "block",
+      "attrs": {
+        "level": {
+          "default": 1
+        }
+      }
+    },
+    "horizontalRule": {
+      "group": "block"
+    },
+    "listItem": {
+      "content": "paragraph block*"
+    },
+    "orderedList": {
+      "content": "listItem+",
+      "group": "block list",
+      "attrs": {
+        "start": {
+          "default": 1
+        },
+        "type": {
+          "default": null
+        }
+      }
+    },
+    "text": {
+      "group": "inline"
+    }
+  },
+  "marks": {
+    "bold": "bold",
+    "code": "_",
+    "italic": "italic",
+    "strike": "strike"
+  }
+}

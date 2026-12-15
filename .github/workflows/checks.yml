@@ -1,0 +1,44 @@
+name: checks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.21.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.12.5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.0'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --locked --project tests/desktop
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: uv sync --locked
+        working-directory: backend
+      - run: uv lock --check
+        working-directory: backend
+      - run: uv run --locked ruff check .
+        working-directory: backend
+      - run: uv run --locked pytest -q
+        working-directory: backend
+      - run: ./build.ps1
+        working-directory: backend
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: cargo check --locked --manifest-path src-tauri/Cargo.toml
+      - run: cargo test --locked --manifest-path src-tauri/Cargo.toml

@@ -1,0 +1,276 @@
+{
+  "valid": [
+    {
+      "label": "empty",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "mixed",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "数据库与 Resume"
+                }
+              ]
+            },
+            {
+              "type": "orderedList",
+              "attrs": {
+                "start": 3,
+                "type": "a"
+              },
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "中文 English / \\ '\" 😀"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "bulletList",
+                      "content": [
+                        {
+                          "type": "listItem",
+                          "content": [
+                            {
+                              "type": "paragraph",
+                              "content": [
+                                {
+                                  "type": "text",
+                                  "text": "nested"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "codeBlock",
+              "attrs": {
+                "language": null
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "def f():\n    return '字'"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "format",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    },
+                    {
+                      "type": "italic"
+                    }
+                  ]
+                },
+                {
+                  "type": "hardBreak"
+                },
+                {
+                  "type": "text",
+                  "text": "code",
+                  "marks": [
+                    {
+                      "type": "code"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "horizontalRule"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "label": "version",
+      "snapshot": {
+        "version": 2,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "unknown node",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "image"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "unknown mark",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "link",
+                  "marks": [
+                    {
+                      "type": "link"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "unknown attributes",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "onload": "field outside schema"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "heading level",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 4
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "invalid nesting",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "orderedList",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "invalid"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "marks in code",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "codeBlock",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "mark",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "empty root",
+      "snapshot": {
+        "version": 1,
+        "document": {
+          "type": "doc",
+          "content": []
+        }
+      }
+    }
+  ]
+}
